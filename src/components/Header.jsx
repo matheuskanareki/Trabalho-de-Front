@@ -1,16 +1,14 @@
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 
 function Header() {
-  const navigate = useNavigate();
-
   return (
-    <header>
+    <header className="header">
       <h1>OpenBoard</h1>
-      <div className="header_actions">
-        <Link to="/">Entrar</Link>
-        <button className="btn btn--full" onClick={() => navigate("/publicar")}>
+      <div className="header__actions">
+        <Link to="/login">Entrar</Link>
+        <Link to="/publicar" className="btn btn--full">
           Publicar Vaga - $299
-        </button>
+        </Link>
       </div>
     </header>
   );

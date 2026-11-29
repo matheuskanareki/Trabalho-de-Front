@@ -3,7 +3,7 @@ const listaDepoimentos = [
     id: 1,
     texto: "Encontrei minha vaga atual scrollando num sábado. Aplicação em dois cliques.",
     autor: "Lucas Silva",
-    cargo: "Front-end Developer - VirtuTechgit",
+    cargo: "Front-end Developer - VirtuTech",
   },
   {
     id: 2,

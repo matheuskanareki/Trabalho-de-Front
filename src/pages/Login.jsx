@@ -1,34 +1,46 @@
-import { useState } from "react";
-import { useNavigate } from "react-router";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+
 function Login() {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const navigate = useNavigate();
-    return (
-        <form onSubmit={(e) =>{
-            e.preventDefault();
-            console.log("Email:", email);
-            console.log("Password:", password);
-            navigate("/home");
-        }}>
-            <h3>Login</h3>
-            <label htmlFor="email">Email</label>
-            <input
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                type="email"
-                placeholder="email"
+  return (
+    <div className="page-wrapper">
+      <Header />
+      
+      <main className="login-container" style={{ maxWidth: '400px', margin: '4rem auto', padding: '2rem', border: '1px solid #ddd', borderRadius: '8px' }}>
+        <h2>Acesse sua conta</h2>
+        
+        <form style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1.5rem' }}>
+          <div className="form-group" style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
+            {/* CORREÇÃO DA TAREFA: htmlFor associado exatamente ao id do input de email */}
+            <label htmlFor="email">E-mail</label>
+            <input 
+              type="email" 
+              id="email" 
+              placeholder="seu@email.com" 
+              style={{ padding: '0.5rem', marginTop: '0.25rem' }} 
             />
-            <label htmlFor="password">Senha</label>
-            <input
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                type="password"
-                placeholder="senha"
+          </div>
+
+          <div className="form-group" style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
+            {/* CORREÇÃO DA TAREFA: htmlFor associado exatamente ao id do input de senha */}
+            <label htmlFor="senha">Senha</label>
+            <input 
+              type="password" 
+              id="senha" 
+              placeholder="Sua senha" 
+              style={{ padding: '0.5rem', marginTop: '0.25rem' }} 
             />
-            <button type="submit">Entrar</button>
+          </div>
+
+          <button type="submit" className="btn btn--full" style={{ padding: '0.75rem', marginTop: '1rem', cursor: 'pointer' }}>
+            Entrar
+          </button>
         </form>
-    );
+      </main>
+
+      <Footer />
+    </div>
+  );
 }
 
 export default Login;

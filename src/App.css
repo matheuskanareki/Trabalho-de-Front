@@ -1,10 +1,10 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body{
+body {
     font-family: "Google Sans", sans-serif;
     font-optical-sizing: auto;
     font-weight: 400;
@@ -13,16 +13,16 @@ body{
 }
 
 header,
-footer{
+footer {
     display: flex;
     justify-content: space-between;
-
+    align-items: center;
     padding: 16px 40px;
     background-color: #ffffff;
     border: 1px solid #e5e5e3;
 }
 
-.btn{
+.btn {
     background-color: #111111;
     color: #ffffff;
     font-size: 14px;
@@ -33,69 +33,68 @@ footer{
     cursor: pointer;
 }
 
-.btn:hover{
+.btn:hover {
     background-color: #333333;
 }
 
-.cta{
+.cta {
     padding: 24px 32px;
     font-size: 18px;
 }
 
-.hero{
+.hero {
     text-align: center;
     padding: 100px 24px;
 }
 
-.hero h2{
+.hero h2 {
     font-size: 48px;
     margin-bottom: 20px;
 }
 
-.hero p{
+.hero p {
     margin: 20px auto;
 }
 
-.conteudo{
+.conteudo {
     display: flex;
     flex-direction: row-reverse;
-
     padding: 20px 40px;
 }
 
-.conteudo main{
+.conteudo main {
     width: 100%;
     padding: 8px;
 }
 
-.conteudo aside{
+.conteudo aside {
     width: 300px;
     padding: 8px;
 }
 
-.conteudo__header{
+.conteudo__header {
     display: flex;
     justify-content: space-between;
     padding: 16px 0;
 }
 
-.conteudo__filter{
+.conteudo__filter {
     display: flex;
     flex-direction: column;
     padding: 20px 0;
 }
 
-.conteudo__filter p{
+.conteudo__filter p {
     padding-bottom: 16px;
     font-size: 12px;
     font-weight: bold;
 }
 
-.conteudo__filter label{
+.conteudo__filter label {
     padding: 8px;
 }
 
-.form__input{
+.form__input {
     padding: 12px 20px;
     font-size: 14px;
     font-weight: bold;
@@ -103,27 +102,20 @@ footer{
     border-radius: 8px;
 }
 
-.depoimentos{
+.card {
     display: flex;
-    justify-content: center;
-}
-
-.card{
-    display: flex;
+    align-items: center;
     justify-content: space-between;
     background-color: #ffffff;
     border: 1px solid #e5e5e3;
     border-radius: 8px;
     padding: 16px;
-    margin-bottom: 16px;
     margin-bottom: 20px;
-    align-items: center;
 }
 
-.card__avatar{
+.card__avatar {
     width: 42px;
     height: 42px;
-    align-items: center;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -132,75 +124,159 @@ footer{
     border-radius: 6%;
 }
 
-.card__avatar--grey{
+.card__avatar--grey {
     background-color: #dddddd;
     color: #333333;
-
-
-
 }
 
-.card__text{
-
-    padding: 16px 0;
-}
-
-.card__text{
+.card__text {
     flex-grow: 1;
     padding: 0 16px;
-
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 12px;
 }
 
-.card__badge{
-  padding: 4px 8px;
-  background-color: #dddddd;
-  border-radius: 4px;
-  color: #666666;  
+.card__text p,
+.card__text h3 {
+    width: 100%;
 }
 
-.card__title{
+.card__badge {
+    padding: 4px 8px;
+    background-color: #dddddd;
+    border-radius: 4px;
+    color: #666666;  
+}
+
+.card__title {
     padding: 4px 0 16px 0;
-
 }
 
-.card__actions{
+/* 
+  MUDANÇA: Alinha o botão e o tempo em coluna no canto direito, 
+  impedindo a quebra da palavra 'candidatar-se'
+*/
+.card__actions {
     display: flex;
     flex-direction: column;
-    align-items: end;
-
-
+    align-items: flex-end;
+    gap: 4px;
+    margin-left: auto;
+    min-width: fit-content;
 }
 
-@media (max-width: 768px){
-    asside{
+/* MUDANÇA: Garante que 'candidatar-se' fique em uma única linha */
+.card__actions a {
+    white-space: nowrap;
+}
+
+.card__actions span {
+    color: #666666;
+    font-size: 14px;
+}
+
+.card__tempo {
+    font-size: 0.85rem;
+    color: #666;
+    white-space: nowrap;
+}
+
+/* MUDANÇA: Alinha o link 'Entrar' e o botão lado a lado com um espaço de 16px entre eles */
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Correção do seletor da tag semântica aside */
+aside {
+    padding: 1rem;
+    background-color: #fafafa;
+    border-radius: 8px;
+}
+
+.depoimentos {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 32px auto 0;
+    flex-wrap: wrap;
+}
+
+.depoimento__card {
+    flex: 1;
+    min-width: 280px;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e3;
+    border-radius: 8px;
+    padding: 24px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.depoimento__texto {
+    margin: 0;
+    color: #333333;
+    line-height: 1.5;
+}
+
+.depoimento__autor {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+}
+
+.depoimento__autor span {
+    color: #666666;
+}
+
+footer nav {
+    display: flex;
+    gap: 16px;
+}
+
+.alert {
+    display: none;
+    padding: 6px;
+    background-color: red; 
+    border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+    aside {
         display: none;
     }
 
-
     .conteudo__header,
-    .card{
+    .card {
         flex-direction: column;
     }
 
-    .card{
+    .card {
         align-items: start;
     }
       
-    .card__text{
+    .card__text {
         padding: 8px 0;
     }
 
-    .card__actions{
+    .card__actions {
         width: 100%;
         margin-top: 8px;
         padding-top: 8px;
         flex-direction: row-reverse;
-        justify-content:space-between;
+        justify-content: space-between;
         border-top: 1px solid #e5e5e3;
-
-
     }
-    header{
+
+    header {
         position: sticky;
         top: 0;
         flex-direction: column;
@@ -208,132 +284,12 @@ footer{
         justify-content: space-between;
         padding: 50px;
     }
-    .btn--full{
+
+    .btn--full {
         width: 100%;
     }
 
-    .header__actions{
-       text-align: center;
+    .header__actions {
+        text-align: center;
     }
-
-
-}
-
-.alert{
-    display: none;
-    padding:6px;
-    background-color: red; 
-    border-radius: 6px;
-}
-
-.depoimentos {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  max-width: 1100px;
-  margin: 32px auto 0;
-  flex-wrap: wrap;
-}
-
-.depoimento__card {
-  flex: 1;
-  min-width: 280px;
-  background-color: #ffffff;
-  border: 1px solid #e5e5e3;
-  border-radius: 8px;
-  padding: 24px;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.depoimento__texto {
-  margin: 0;
-  color: #333333;
-  line-height: 1.5;
-}
-
-.depoimento__autor {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 14px;
-}
-
-.depoimento__autor span {
-  color: #666666;
-}
-
-footer nav {
-  display: flex;
-  gap: 16px;
-}
-
-
-.card__text {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 12px;
-}
-
-.card__text p,
-.card__text h3 {
-  width: 100%;
-}
-
-.card__actions {
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: space-between;
-}
-
-.card__actions span {
-  color: #666666;
-  font-size: 14px;
-}
-
-
-.card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem;
-  border-bottom: 1px solid #eee;
-}
-
-/* 
-  MUDANÇA: Alinha o botão e o tempo em coluna no canto direito, 
-  posicionando o tempo logo abaixo do botão 'candidatar-se'
-*/
-.card__actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-  margin-left: auto;
-  min-width: fit-content;
-}
-
-/* MUDANÇA: Garante que 'candidatar-se' fique em uma única linha */
-.card__actions a {
-  white-space: nowrap;
-}
-
-
-.card__tempo {
-  font-size: 0.85rem;
-  color: #666;
-  white-space: nowrap;
-}
-
-/* MUDANÇA: Alinha o link 'Entrar' e o botão lado a lado com um espaço de 16px entre eles */
-.header_actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
 }
