@@ -316,12 +316,19 @@ footer nav {
   align-items: flex-end;
   gap: 4px;
   margin-left: auto;
+  min-width: fit-content;
+}
+
+/* MUDANÇA: Garante que 'candidatar-se' fique em uma única linha */
+.card__actions a {
+  white-space: nowrap;
 }
 
 
 .card__tempo {
   font-size: 0.85rem;
   color: #666;
+  white-space: nowrap;
 }
 
 /* MUDANÇA: Alinha o link 'Entrar' e o botão lado a lado com um espaço de 16px entre eles */
