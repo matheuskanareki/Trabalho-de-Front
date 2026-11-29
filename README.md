@@ -1,44 +1,12 @@
-# OpenBoard — Quadro de Vagas de Tecnologia
+# OpenBoard
 
-> 🚧 **Em desenvolvimento.** Projeto da aula de Front-End (2026), ainda sendo finalizado.
+## Integrantes
+- Vinicius Bertier
+- Matheus Kanareki
 
-Aplicação front-end de um quadro de vagas para startups de tecnologia, construída com **React**. Simula um job board com login, listagem de vagas, página de detalhe de cada vaga, newsletter e depoimentos.
+## Melhorias de design
 
-## Funcionalidades
 
-- Tela de login
-- Home com destaque (hero), listagem de vagas, newsletter e depoimentos
-- Página de detalhe da vaga (`/vaga/:id`)
-- Página 404 personalizada
-- Interface dividida em componentes reutilizáveis
-
-## Tecnologias
-
-- [React 19](https://react.dev/)
-- [React Router](https://reactrouter.com/)
-- [Vite](https://vitejs.dev/)
-- ESLint
-
-## Como rodar localmente
-
-```bash
-git clone https://github.com/filipid43-rgb/vaga-react-quarta.git
-cd vaga-react-quarta
-npm install
-npm run dev
-```
-
-## Estrutura do projeto
-
-```
-src/
-├── components/   # Componentes reutilizáveis
-├── data/         # Dados das vagas
-├── pages/        # Login, Home, VagaDetalhe, Page404
-├── App.jsx       # Rotas da aplicação
-└── main.jsx      # Ponto de entrada
-```
-
-## Autor
-
-**Filipi** — [GitHub](https://github.com/filipid43-rgb)
+## Melhorias de funcionalidade
+- Persistência local e exibição dinâmica de novas vagas na Home: Além da função `salvar()` no formulário de publicação (`PublicarVaga.jsx`), as vagas criadas pelo usuário são armazenadas no `localStorage` do navegador (`obterVagas` e `adicionarVaga` em `src/data/vaga.js`). Com isso, a vaga publicada passa a aparecer imediatamente na listagem da página inicial, entra na filtragem por tipo, área e localização (`Vagas.jsx`) e também pode ser aberta na página de detalhes (`VagaDetalhe.jsx`).
+- **Renderização dinâmica dos depoimentos:** Refatoração da lista de depoimentos para utilizar dados estruturados renderizados via `.map()` com `key` única (`Depoimentos.jsx`).

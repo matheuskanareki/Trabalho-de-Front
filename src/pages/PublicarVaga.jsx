@@ -2,9 +2,10 @@ import { useState } from "react";
 import { Link } from "react-router";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { adicionarVaga } from "../data/vaga";
 
 function PublicarVaga() {
-  // Estados para cada campo do formulário (sem "id" e sem "publicada", como pede o critério)
+  // Estados apenas para os campos preenchidos pelo usuário (sem id e sem publicada)
   const [empresa, setEmpresa] = useState("");
   const [cargo, setCargo] = useState("");
   const [salario, setSalario] = useState("");
@@ -12,21 +13,18 @@ function PublicarVaga() {
   const [area, setArea] = useState("");
   const [tipo, setTipo] = useState("");
   const [localizacao, setLocalizacao] = useState("");
-  const [tempo, setTempo] = useState("");
 
-  // Estados para mostrar mensagem de erro ou de sucesso na tela
+  // Feedback visual para validação e confirmação
   const [erro, setErro] = useState("");
   const [sucesso, setSucesso] = useState("");
 
-  // Função vazia de propósito: marca onde iria o envio para um servidor/API
-  function salvar() {
-  }
+  // Função vazia marcando onde o envio para o servidor entraria
+  function salvar() {}
 
   function handleSubmit(e) {
-    // Evita que a página recarregue ao clicar em salvar
     e.preventDefault();
 
-    // Verifica se algum campo está vazio; se estiver, mostra erro e para aqui
+    // Valida se algum campo obrigatório ficou em branco
     if (
       !empresa.trim() ||
       !cargo.trim() ||
@@ -34,29 +32,39 @@ function PublicarVaga() {
       !modelo.trim() ||
       !area.trim() ||
       !tipo.trim() ||
-      !localizacao.trim() ||
-      !tempo.trim()
+      !localizacao.trim()
     ) {
       setSucesso("");
-      setErro("Preencha todos os campos em branco antes de salvar.");
+      setErro("Preencha todos os campos antes de salvar.");
       return;
     }
 
-    // Se tudo estiver preenchido, chama salvar() e exibe mensagem de sucesso
     salvar();
+
+    // Gera id e tempo automaticamente e salva localmente para exibir na Home
+    adicionarVaga({
+      id: Date.now(),
+      empresa: empresa.trim(),
+      cargo: cargo.trim(),
+      salario: salario.trim(),
+      modelo: modelo.trim(),
+      area: area.trim(),
+      tipo: tipo.trim(),
+      localizacao: localizacao.trim(),
+      tempo: "agora",
+    });
+
     setErro("");
-    setSucesso("Vaga publicada com sucesso!");
+    setSucesso("Vaga salva!");
   }
 
   return (
     <>
-      {/* Mantém o mesmo cabeçalho do site */}
       <Header />
 
       <main style={{ maxWidth: "560px", margin: "40px auto", padding: "0 20px" }}>
         <h2>Publicar Vaga</h2>
 
-        {/* Formulário com os campos da vaga */}
         <form
           onSubmit={handleSubmit}
           style={{
@@ -122,31 +130,19 @@ function PublicarVaga() {
             onChange={(e) => setLocalizacao(e.target.value)}
           />
 
-          <input
-            className="form__input"
-            type="text"
-            placeholder="Tempo / Prazo (ex: 2h, agora)"
-            value={tempo}
-            onChange={(e) => setTempo(e.target.value)}
-          />
-
-          {/* Botão que dispara a validação e o envio do formulário */}
           <button className="btn" type="submit">
             Salvar
           </button>
         </form>
 
-        {/* Mensagens de retorno para o usuário */}
         {erro && <p style={{ color: "red", marginTop: "12px" }}>{erro}</p>}
         {sucesso && <p style={{ color: "green", marginTop: "12px" }}>{sucesso}</p>}
 
-        {/* Link simples para voltar para a listagem de vagas */}
         <p style={{ marginTop: "20px" }}>
-          <Link to="/home">Voltar para vagas</Link>
+          <Link to="/home">Voltar para Home</Link>
         </p>
       </main>
 
-      {/* Mantém o mesmo rodapé do site */}
       <Footer />
     </>
   );

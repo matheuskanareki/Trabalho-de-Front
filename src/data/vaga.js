@@ -56,4 +56,16 @@ const vagalist = [
   },
 ];
 
+// Lê as vagas iniciais + vagas criadas pelo usuário no navegador
+export function obterVagas() {
+  const salvas = JSON.parse(localStorage.getItem("vagas_extras")) || [];
+  return [...vagalist, ...salvas];
+}
+
+// Adiciona uma nova vaga no navegador
+export function adicionarVaga(novaVaga) {
+  const salvas = JSON.parse(localStorage.getItem("vagas_extras")) || [];
+  localStorage.setItem("vagas_extras", JSON.stringify([novaVaga, ...salvas]));
+}
+
 export default vagalist;

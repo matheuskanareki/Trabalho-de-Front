@@ -1,6 +1,7 @@
 import { useState } from "react";
 import vagalist from "../data/vaga.js";
 import VagaCard from "./VagaCard.jsx";
+import { obterVagas } from "../data/vaga.js";
 
 function Vagas() {
   const [tiposSelecionados, setTiposSelecionados] = useState([]);
@@ -31,7 +32,7 @@ function Vagas() {
     );
   };
 
-  const vagasFiltradas = vagalist.filter((vaga) => {
+  const vagasFiltradas = obterVagas().filter((vaga) => {
     const bateTipo = bateComLista(vaga.tipo, tiposSelecionados);
     const bateArea = bateComLista(vaga.area, areasSelecionadas);
     const bateLocal = bateComLista(vaga.localizacao, locaisSelecionados);

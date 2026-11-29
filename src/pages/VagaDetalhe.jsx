@@ -5,11 +5,13 @@ import vagaList from "../data/vaga";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 
+import { obterVagas } from "../data/vaga";
+
 function VagaDetalhe() {
     const { id } = useParams();
     
     // Busca a vaga correspondente ao ID informado na URL
-    const vagaSelecionada = vagaList.find(item => item.id === Number(id));
+    const vagaSelecionada = obterVagas().find(item => item.id === Number(id));
 
     // Função responsável por exibir a mensagem de confirmação ao clicar no botão 'Candidatar-se'
     const handleCandidatar = () => {
