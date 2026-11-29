@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 import { useNavigate } from "react-router";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -6,7 +6,29 @@ import Footer from "../components/Footer";
 function Login() {
   const navigate = useNavigate();
 
-  const handleEntrar = () => {
+  // Alterna entre a tela de entrar e a de criar conta nova
+  const [modoCadastro, setModoCadastro] = useState(false);
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+  const [mensagem, setMensagem] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!email.trim() || !senha.trim() || (modoCadastro && !nome.trim())) {
+      setMensagem("Preencha todos os campos.");
+      return;
+    }
+
+    if (modoCadastro) {
+      // Simula criação de conta simples e volta para login
+      setMensagem("Conta criada! Agora faça login.");
+      setModoCadastro(false);
+      setSenha("");
+      return;
+    }
+
     navigate("/home");
   };
 
@@ -21,16 +43,14 @@ function Login() {
           margin: "4rem auto",
           padding: "2rem",
           border: "1px solid #ddd",
-          borderRadius: "8px"
+          borderRadius: "8px",
+          backgroundColor: "#ffffff"
         }}
       >
-        <h2>Acesse sua conta</h2>
+        <h2>{modoCadastro ? "Criar nova conta" : "Acesse sua conta"}</h2>
 
         <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            handleEntrar();
-          }}
+          onSubmit={handleSubmit}
           style={{
             display: "flex",
             flexDirection: "column",
@@ -38,6 +58,28 @@ function Login() {
             marginTop: "1.5rem"
           }}
         >
+          {/* Campo extra que aparece só quando está criando conta nova */}
+          {modoCadastro && (
+            <div
+              className="form-group"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                textAlign: "left"
+              }}
+            >
+              <label htmlFor="nome">Nome</label>
+              <input
+                type="text"
+                id="nome"
+                placeholder="Seu nome"
+                value={nome}
+                onChange={(e) => setNome(e.target.value)}
+                style={{ padding: "0.5rem", marginTop: "0.25rem" }}
+              />
+            </div>
+          )}
+
           <div
             className="form-group"
             style={{
@@ -51,6 +93,8 @@ function Login() {
               type="email"
               id="email"
               placeholder="seu@email.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               style={{ padding: "0.5rem", marginTop: "0.25rem" }}
             />
           </div>
@@ -68,6 +112,8 @@ function Login() {
               type="password"
               id="senha"
               placeholder="Sua senha"
+              value={senha}
+              onChange={(e) => setSenha(e.target.value)}
               style={{ padding: "0.5rem", marginTop: "0.25rem" }}
             />
           </div>
@@ -77,13 +123,40 @@ function Login() {
             className="btn btn--full"
             style={{
               padding: "0.75rem",
-              marginTop: "1rem",
+              marginTop: "0.5rem",
               cursor: "pointer"
             }}
           >
-            Entrar
+            {modoCadastro ? "Criar conta" : "Entrar"}
           </button>
         </form>
+
+        {mensagem && (
+          <p style={{ marginTop: "1rem", fontSize: "14px", textAlign: "center" }}>
+            {mensagem}
+          </p>
+        )}
+
+        <p style={{ marginTop: "1.25rem", textAlign: "center", fontSize: "14px" }}>
+          {modoCadastro ? "Já tem conta? " : "Ainda não tem conta? "}
+          <button
+            type="button"
+            onClick={() => {
+              setModoCadastro(!modoCadastro);
+              setMensagem("");
+            }}
+            style={{
+              background: "none",
+              border: "none",
+              color: "#007bff",
+              textDecoration: "underline",
+              cursor: "pointer",
+              fontSize: "14px"
+            }}
+          >
+            {modoCadastro ? "Fazer login" : "Criar conta nova"}
+          </button>
+        </p>
       </main>
 
       <Footer />

@@ -57,7 +57,7 @@ function VagaDetalhe() {
                 <Header />
                 <main className="container" style={{ padding: '2rem', textAlign: 'center' }}>
                     <h1>Vaga com o ID {id} não encontrada</h1>
-                    <Link to="/">Voltar para a lista de vagas</Link>
+                    <Link to="/home">Voltar para a lista de vagas</Link>
                 </main>
                 <Footer />
             </div>
@@ -76,7 +76,7 @@ function VagaDetalhe() {
             <main className="vaga-detalhe-container" style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto' }}>
                 {/* Barra de Navegação Superior com Botões Anterior / Próximo */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-                    <Link to="/" style={{ textDecoration: 'none', color: '#007bff', fontWeight: 'bold' }}>
+                    <Link to="/home" style={{ textDecoration: 'none', color: '#007bff', fontWeight: 'bold' }}>
                         ← Voltar para a lista
                     </Link>
                     

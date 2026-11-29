@@ -293,3 +293,10 @@ footer nav {
         text-align: center;
     }
 }
+
+.header_actions,
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}

@@ -5,8 +5,7 @@ function Footer() {
     <footer>
       <p>OpenBoard 2026 todos os direitos reservados</p>
       <nav>
-        <Link to="/">Entrar</Link>
-        <Link to="/publicar">Publicar Vaga</Link>
+        
         <Link to="/home">Sobre</Link>
         <Link to="/home">Privacidade</Link>
       </nav>
