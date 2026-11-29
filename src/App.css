@@ -297,3 +297,36 @@ footer nav {
   font-size: 14px;
 }
 
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+/* 
+  MUDANÇA: Alinha o botão e o tempo em coluna no canto direito, 
+  posicionando o tempo logo abaixo do botão 'candidatar-se'
+*/
+.card__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin-left: auto;
+}
+
+
+.card__tempo {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* MUDANÇA: Alinha o link 'Entrar' e o botão lado a lado com um espaço de 16px entre eles */
+.header_actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
