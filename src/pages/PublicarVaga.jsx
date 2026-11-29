@@ -59,10 +59,10 @@ function PublicarVaga() {
   }
 
   return (
-    <>
+    <div className="page-wrapper">
       <Header />
 
-      <main style={{ maxWidth: "560px", margin: "40px auto", padding: "0 20px" }}>
+      <main style={{ width: "100%", maxWidth: "560px", margin: "40px auto", padding: "0 20px" }}>
         <h2>Publicar Vaga</h2>
 
         <form
@@ -144,7 +144,7 @@ function PublicarVaga() {
       </main>
 
       <Footer />
-    </>
+    </div>
   );
 }
 

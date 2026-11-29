@@ -37,126 +37,136 @@ function Login() {
       <Header />
 
       <main
-        className="login-container"
         style={{
-          maxWidth: "400px",
-          margin: "4rem auto",
+          flex: 1,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
           padding: "2rem",
-          border: "1px solid #ddd",
-          borderRadius: "8px",
-          backgroundColor: "#ffffff"
         }}
       >
-        <h2>{modoCadastro ? "Criar nova conta" : "Acesse sua conta"}</h2>
-
-        <form
-          onSubmit={handleSubmit}
+        <div
+          className="login-container"
           style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "1rem",
-            marginTop: "1.5rem"
+            width: "100%",
+            maxWidth: "400px",
+            padding: "2rem",
+            border: "1px solid #ddd",
+            borderRadius: "8px",
+            backgroundColor: "#ffffff",
           }}
         >
-          {/* Campo extra que aparece só quando está criando conta nova */}
-          {modoCadastro && (
+          <h2>{modoCadastro ? "Criar nova conta" : "Acesse sua conta"}</h2>
+
+          <form
+            onSubmit={handleSubmit}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "1rem",
+              marginTop: "1.5rem",
+            }}
+          >
+            {/* Campo extra que aparece só quando está criando conta nova */}
+            {modoCadastro && (
+              <div
+                className="form-group"
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  textAlign: "left",
+                }}
+              >
+                <label htmlFor="nome">Nome</label>
+                <input
+                  type="text"
+                  id="nome"
+                  placeholder="Seu nome"
+                  value={nome}
+                  onChange={(e) => setNome(e.target.value)}
+                  style={{ padding: "0.5rem", marginTop: "0.25rem" }}
+                />
+              </div>
+            )}
+
             <div
               className="form-group"
               style={{
                 display: "flex",
                 flexDirection: "column",
-                textAlign: "left"
+                textAlign: "left",
               }}
             >
-              <label htmlFor="nome">Nome</label>
+              <label htmlFor="email">E-mail</label>
               <input
-                type="text"
-                id="nome"
-                placeholder="Seu nome"
-                value={nome}
-                onChange={(e) => setNome(e.target.value)}
+                type="email"
+                id="email"
+                placeholder="seu@email.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 style={{ padding: "0.5rem", marginTop: "0.25rem" }}
               />
             </div>
+
+            <div
+              className="form-group"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                textAlign: "left",
+              }}
+            >
+              <label htmlFor="senha">Senha</label>
+              <input
+                type="password"
+                id="senha"
+                placeholder="Sua senha"
+                value={senha}
+                onChange={(e) => setSenha(e.target.value)}
+                style={{ padding: "0.5rem", marginTop: "0.25rem" }}
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="btn btn--full"
+              style={{
+                padding: "0.75rem",
+                marginTop: "0.5rem",
+                cursor: "pointer",
+              }}
+            >
+              {modoCadastro ? "Criar conta" : "Entrar"}
+            </button>
+          </form>
+
+          {mensagem && (
+            <p style={{ marginTop: "1rem", fontSize: "14px", textAlign: "center" }}>
+              {mensagem}
+            </p>
           )}
 
-          <div
-            className="form-group"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              textAlign: "left"
-            }}
-          >
-            <label htmlFor="email">E-mail</label>
-            <input
-              type="email"
-              id="email"
-              placeholder="seu@email.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              style={{ padding: "0.5rem", marginTop: "0.25rem" }}
-            />
-          </div>
-
-          <div
-            className="form-group"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              textAlign: "left"
-            }}
-          >
-            <label htmlFor="senha">Senha</label>
-            <input
-              type="password"
-              id="senha"
-              placeholder="Sua senha"
-              value={senha}
-              onChange={(e) => setSenha(e.target.value)}
-              style={{ padding: "0.5rem", marginTop: "0.25rem" }}
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="btn btn--full"
-            style={{
-              padding: "0.75rem",
-              marginTop: "0.5rem",
-              cursor: "pointer"
-            }}
-          >
-            {modoCadastro ? "Criar conta" : "Entrar"}
-          </button>
-        </form>
-
-        {mensagem && (
-          <p style={{ marginTop: "1rem", fontSize: "14px", textAlign: "center" }}>
-            {mensagem}
+          <p style={{ marginTop: "1.25rem", textAlign: "center", fontSize: "14px" }}>
+            {modoCadastro ? "Já tem conta? " : "Ainda não tem conta? "}
+            <button
+              type="button"
+              onClick={() => {
+                setModoCadastro(!modoCadastro);
+                setMensagem("");
+              }}
+              style={{
+                background: "none",
+                border: "none",
+                color: "#007bff",
+                textDecoration: "underline",
+                cursor: "pointer",
+                fontSize: "14px",
+              }}
+            >
+              {modoCadastro ? "Fazer login" : "Criar conta nova"}
+            </button>
           </p>
-        )}
-
-        <p style={{ marginTop: "1.25rem", textAlign: "center", fontSize: "14px" }}>
-          {modoCadastro ? "Já tem conta? " : "Ainda não tem conta? "}
-          <button
-            type="button"
-            onClick={() => {
-              setModoCadastro(!modoCadastro);
-              setMensagem("");
-            }}
-            style={{
-              background: "none",
-              border: "none",
-              color: "#007bff",
-              textDecoration: "underline",
-              cursor: "pointer",
-              fontSize: "14px"
-            }}
-          >
-            {modoCadastro ? "Fazer login" : "Criar conta nova"}
-          </button>
-        </p>
+        </div>
       </main>
 
       <Footer />
