@@ -1,3 +1,4 @@
+
 import { Routes, Route } from "react-router";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -9,7 +10,7 @@ import "./App.css";
 function App() {
   return (
     <Routes>
-      <Route index element={<Login />} />
+      <Route path="/" element={<Login />} />
       <Route path="/home" element={<Home />} />
       <Route path="/publicar" element={<PublicarVaga />} />
       <Route path="/vaga/:id" element={<VagaDetalhe />} />
