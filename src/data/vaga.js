@@ -1,7 +1,7 @@
 const vagalist = [
   {
     id: 1,
-    empresa: "VirtuTechgit p",
+    empresa: "VirtuTechgit",
     cargo: "Front-end Developer",
     salario: "R$ 5.000,00 - R$ 7.000,00",
     modelo: "Remoto",

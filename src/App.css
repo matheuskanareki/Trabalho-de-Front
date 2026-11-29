@@ -225,3 +225,75 @@ footer{
     background-color: red; 
     border-radius: 6px;
 }
+
+.depoimentos {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 32px auto 0;
+  flex-wrap: wrap;
+}
+
+.depoimento__card {
+  flex: 1;
+  min-width: 280px;
+  background-color: #ffffff;
+  border: 1px solid #e5e5e3;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.depoimento__texto {
+  margin: 0;
+  color: #333333;
+  line-height: 1.5;
+}
+
+.depoimento__autor {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.depoimento__autor span {
+  color: #666666;
+}
+
+footer nav {
+  display: flex;
+  gap: 16px;
+}
+
+
+.card__text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+}
+
+.card__text p,
+.card__text h3 {
+  width: 100%;
+}
+
+.card__actions {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.card__actions span {
+  color: #666666;
+  font-size: 14px;
+}
+
