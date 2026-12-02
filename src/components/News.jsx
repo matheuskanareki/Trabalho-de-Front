@@ -10,12 +10,10 @@ function News() {
 
         if (!email) {
             setError("Por favor, insira um email válido.");
-            // CORREÇÃO: Corrigido setSucess para setSuccess
             setSuccess("");
             return;
         } else {
             setError("");
-            // CORREÇÃO: Uso correto do setSuccess
             setSuccess("Obrigado por se inscrever!");
             setEmail("");
         }
