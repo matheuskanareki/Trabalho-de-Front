@@ -4,11 +4,13 @@ import VagaCard from "./VagaCard.jsx";
 import { obterVagas } from "../data/vaga.js";
 
 function Vagas() {
+  // Estados de cada grupo de filtro
   const [tiposSelecionados, setTiposSelecionados] = useState([]);
   const [areasSelecionadas, setAreasSelecionadas] = useState([]);
   const [locaisSelecionados, setLocaisSelecionados] = useState([]);
   const [modelosSelecionados, setModelosSelecionados] = useState([]);
 
+  // Marca ou desmarca o checkbox clicado
   function toggleFiltro(valor, lista, setLista) {
     if (lista.includes(valor)) {
       setLista(lista.filter((item) => item !== valor));
@@ -17,6 +19,7 @@ function Vagas() {
     }
   }
 
+  // Zera todos os filtros e volta a mostrar todas as vagas
   function limparFiltros(e) {
     e.preventDefault();
     setTiposSelecionados([]);
@@ -25,7 +28,7 @@ function Vagas() {
     setModelosSelecionados([]);
   }
 
-  // Remove acentos, espaços extras e padroniza em minúsculas para aceitar variações
+  // Ignora acentos, espaços extras e maiúsculas/minúsculas na comparação
   const normalizarTexto = (texto) =>
     String(texto)
       .normalize("NFD")
@@ -33,6 +36,7 @@ function Vagas() {
       .trim()
       .toLowerCase();
 
+  // OR dentro do grupo: basta bater com pelo menos 1 item marcado (ou tudo liberado se vazio)
   const bateComLista = (valorVaga, selecionados) => {
     if (selecionados.length === 0) return true;
     if (!valorVaga) return false;
@@ -40,12 +44,14 @@ function Vagas() {
     return selecionados.some((item) => normalizarTexto(item) === valorLimpo);
   };
 
+  // Aplica filtros sobre as vagas fixas + vagas salvas no localStorage
   const vagasFiltradas = obterVagas().filter((vaga) => {
     const bateTipo = bateComLista(vaga.tipo, tiposSelecionados);
     const bateArea = bateComLista(vaga.area, areasSelecionadas);
     const bateLocal = bateComLista(vaga.localizacao, locaisSelecionados);
     const bateModelo = bateComLista(vaga.modelo, modelosSelecionados);
 
+    // AND entre grupos: precisa passar em todos os grupos com filtro marcado
     return bateTipo && bateArea && bateLocal && bateModelo;
   });
 
@@ -54,9 +60,11 @@ function Vagas() {
       <main>
         <div className="conteudo__header">
           <h2>Últimas vagas</h2>
+          {/* Contador dinâmico de vagas filtradas */}
           <span>{vagasFiltradas.length} vagas - atualizado agora</span>
         </div>
 
+        {/* Empty state quando nenhuma vaga corresponde aos filtros */}
         {vagasFiltradas.length === 0 ? (
           <p>Nenhuma vaga encontrada</p>
         ) : (

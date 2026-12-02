@@ -5,7 +5,6 @@ import Footer from "../components/Footer";
 import { adicionarVaga } from "../data/vaga";
 
 function PublicarVaga() {
-  // Estados apenas para os campos preenchidos pelo usuário (sem id e sem publicada)
   const [empresa, setEmpresa] = useState("");
   const [cargo, setCargo] = useState("");
   const [salario, setSalario] = useState("");
@@ -14,17 +13,17 @@ function PublicarVaga() {
   const [tipo, setTipo] = useState("");
   const [localizacao, setLocalizacao] = useState("");
 
-  // Feedback visual para validação e confirmação
+  // Estados de feedback visual para erro ou confirmação
   const [erro, setErro] = useState("");
   const [sucesso, setSucesso] = useState("");
 
-  // Função vazia marcando onde o envio para o servidor entraria
+  // Função vazia marcando onde entraria o envio ao servidor
   function salvar() {}
 
   function handleSubmit(e) {
     e.preventDefault();
 
-    // Valida se algum campo obrigatório ficou em branco
+    // Erro de validação: todos os campos devem ser preenchidos antes de salvar
     if (
       !empresa.trim() ||
       !cargo.trim() ||
@@ -39,9 +38,10 @@ function PublicarVaga() {
       return;
     }
 
+   
     salvar();
 
-    // Gera id e tempo automaticamente e salva localmente para exibir na Home
+    //gera id e tempo automaticamente e salva no localStorage para aparecer na Home
     adicionarVaga({
       id: Date.now(),
       empresa: empresa.trim(),
@@ -65,6 +65,7 @@ function PublicarVaga() {
       <main style={{ width: "100%", maxWidth: "560px", margin: "40px auto", padding: "0 20px" }}>
         <h2>Publicar Vaga</h2>
 
+        {/* Formulário controlado com os campos da vaga */}
         <form
           onSubmit={handleSubmit}
           style={{
@@ -135,6 +136,7 @@ function PublicarVaga() {
           </button>
         </form>
 
+        {/* Mensagens de validação (erro) ou confirmação (sucesso) */}
         {erro && <p style={{ color: "red", marginTop: "12px" }}>{erro}</p>}
         {sucesso && <p style={{ color: "green", marginTop: "12px" }}>{sucesso}</p>}
 
