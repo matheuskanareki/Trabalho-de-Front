@@ -7,6 +7,7 @@ function Vagas() {
   const [tiposSelecionados, setTiposSelecionados] = useState([]);
   const [areasSelecionadas, setAreasSelecionadas] = useState([]);
   const [locaisSelecionados, setLocaisSelecionados] = useState([]);
+  const [modelosSelecionados, setModelosSelecionados] = useState([]);
 
   function toggleFiltro(valor, lista, setLista) {
     if (lista.includes(valor)) {
@@ -21,23 +22,31 @@ function Vagas() {
     setTiposSelecionados([]);
     setAreasSelecionadas([]);
     setLocaisSelecionados([]);
+    setModelosSelecionados([]);
   }
+
+  // Remove acentos, espaços extras e padroniza em minúsculas para aceitar variações
+  const normalizarTexto = (texto) =>
+    String(texto)
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim()
+      .toLowerCase();
 
   const bateComLista = (valorVaga, selecionados) => {
     if (selecionados.length === 0) return true;
     if (!valorVaga) return false;
-    const valorLimpo = String(valorVaga).trim().toLowerCase();
-    return selecionados.some(
-      (item) => String(item).trim().toLowerCase() === valorLimpo
-    );
+    const valorLimpo = normalizarTexto(valorVaga);
+    return selecionados.some((item) => normalizarTexto(item) === valorLimpo);
   };
 
   const vagasFiltradas = obterVagas().filter((vaga) => {
     const bateTipo = bateComLista(vaga.tipo, tiposSelecionados);
     const bateArea = bateComLista(vaga.area, areasSelecionadas);
     const bateLocal = bateComLista(vaga.localizacao, locaisSelecionados);
+    const bateModelo = bateComLista(vaga.modelo, modelosSelecionados);
 
-    return bateTipo && bateArea && bateLocal;
+    return bateTipo && bateArea && bateLocal && bateModelo;
   });
 
   return (
@@ -206,6 +215,50 @@ function Vagas() {
               }
             />{" "}
             Rio Grande do Sul
+          </label>
+        </div>
+
+        <div className="conteudo__filter">
+          <p>Modelo</p>
+          <label htmlFor="ck-remoto">
+            <input
+              className="filtro"
+              type="checkbox"
+              id="ck-remoto"
+              checked={modelosSelecionados.includes("Remoto")}
+              onChange={() =>
+                toggleFiltro("Remoto", modelosSelecionados, setModelosSelecionados)
+              }
+            />{" "}
+            Remoto
+          </label>
+          <label htmlFor="ck-hibrido">
+            <input
+              className="filtro"
+              type="checkbox"
+              id="ck-hibrido"
+              checked={modelosSelecionados.includes("Híbrido")}
+              onChange={() =>
+                toggleFiltro("Híbrido", modelosSelecionados, setModelosSelecionados)
+              }
+            />{" "}
+            Híbrido
+          </label>
+          <label htmlFor="ck-presencial">
+            <input
+              className="filtro"
+              type="checkbox"
+              id="ck-presencial"
+              checked={modelosSelecionados.includes("Presencial")}
+              onChange={() =>
+                toggleFiltro(
+                  "Presencial",
+                  modelosSelecionados,
+                  setModelosSelecionados
+                )
+              }
+            />{" "}
+            Presencial
           </label>
         </div>
       </aside>
