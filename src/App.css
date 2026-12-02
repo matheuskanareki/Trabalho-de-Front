@@ -196,7 +196,6 @@ footer {
     gap: 16px;
 }
 
-/* Correção do seletor da tag semântica aside */
 aside {
     padding: 1rem;
     background-color: #fafafa;

@@ -1,12 +1,37 @@
 # OpenBoard
 
+Plataforma interativa para publicação e busca de vagas em startups de tecnologia, feita em React.
+
 ## Integrantes
 - Vinicius Bertier
 - Matheus Kanareki
 
-## Melhorias de design
+---
 
+## O que foi feito
 
-## Melhorias de funcionalidade
-- Persistência local e exibição dinâmica de novas vagas na Home: Além da função `salvar()` no formulário de publicação (`PublicarVaga.jsx`), as vagas criadas pelo usuário são armazenadas no `localStorage` do navegador (`obterVagas` e `adicionarVaga` em `src/data/vaga.js`). Com isso, a vaga publicada passa a aparecer imediatamente na listagem da página inicial, entra na filtragem por tipo, área e localização (`Vagas.jsx`) e também pode ser aberta na página de detalhes (`VagaDetalhe.jsx`).
-- **Renderização dinâmica dos depoimentos:** Refatoração da lista de depoimentos para utilizar dados estruturados renderizados via `.map()` com `key` única (`Depoimentos.jsx`).
+### Funcionalidades
+- *Persistência de vagas:* Salva vagas publicadas no localStorage, exibindo-as na Home, nos filtros e nos detalhes.
+- *Depoimentos dinâmicos:* Renderização via .map() com chaves únicas.
+- *Navegação em Detalhes:* Botão "Próxima vaga" na página de detalhes.
+- *Newsletter & Login:* Envio via tecla Enter e redirecionamento rápido no acesso.
+
+### Design
+- *Header & Layout:* Estilização BEM (.header__actions), espaçamentos (gap: 16px) e correção de seletores CSS (aside).
+- *Cards de Vagas:* Avatar dinâmico com a inicial da empresa, alinhamento de data/horário abaixo de "candidatar-se" e prevenção de quebra de texto (white-space: nowrap).
+- *Consistência visual:* Header/Footer padronizados na tela de detalhes.
+
+---
+
+## Tecnologias
+React | React Router | JavaScript (ES6+) | CSS3 (BEM)
+
+---
+
+## Como Executar
+
+```bash
+git clone [https://github.com/matheuskanareki/Trabalho-de-Front.git](https://github.com/matheuskanareki/Trabalho-de-Front.git)
+cd Trabalho-de-Front
+npm install
+npm run dev
